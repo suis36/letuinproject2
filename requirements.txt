@@ -8,3 +8,4 @@ scikit-learn
 statsmodels
 openpyxl==3.1.5
 platform
+os
