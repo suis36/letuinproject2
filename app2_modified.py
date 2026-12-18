@@ -17,6 +17,25 @@ from streamlit.web import cli as stcli
 from project2_modified import load_data, anova_pro, wafer_map, fdc_trend, \
     cpk_pro, OLS_pro, OLS_selection, make_coef_df, recipe_comb_pro, corr_heatmap, regression_app
 import matplotlib.pyplot as plt
+import platform
+
+# OS별 한글 폰트 자동 설정
+system_name = platform.system()
+
+if system_name == 'Windows':
+    plt.rc('font', family='Malgun Gothic')
+elif system_name == 'Darwin':  # macOS
+    plt.rc('font', family='AppleGothic')
+else:  # Linux (Streamlit Cloud 등)
+    font_path = "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"
+    if os.path.exists(font_path):
+        fm.fontManager.addfont(font_path)
+    font_name = fm.FontProperties(fname=font_path).get_name()
+    plt.rcParams["font.family"] = font_name
+    plt.rc('font', family='NanumGothic')
+
+# 마이너스 기호 깨짐 방지
+plt.rcParams['axes.unicode_minus'] = False
 
 st.set_page_config(page_title='letuin', layout='wide')
 
